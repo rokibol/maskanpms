@@ -1,0 +1,36 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end"><a href="{{ back }}" class="btn btn-secondary"><i class="fa-solid fa-reply"></i> Back</a></div>
+      <h1>{{ heading_view }}</h1>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-bullseye"></i> Lead Details</div>
+      <div class="card-body">
+        <table class="table table-bordered">
+          <tr><td width="30%">Name</td><td>{{ lead.name }}</td></tr>
+          <tr><td>Phone</td><td>{{ lead.phone }}</td></tr>
+          <tr><td>Project Name</td><td>{{ lead.project_name }}</td></tr>
+          <tr><td>Project Type</td><td>{{ lead.project_type|capitalize }}</td></tr>
+          <tr><td>Status</td><td><span class="badge bg-primary">{{ lead.status|capitalize }}</span></td></tr>
+          <tr><td>Date Added</td><td>{{ lead.date_added }}</td></tr>
+          <tr><td>IP Address</td><td>{{ lead.ip }}</td></tr>
+        </table>
+
+        {% if lead.customer_id %}
+        <div class="alert alert-success mt-4">
+          <h5><i class="fa-solid fa-check-circle"></i> Converted to Customer</h5>
+          <p class="mb-1"><strong>Customer Name:</strong> {{ customer_name }}</p>
+          <p class="mb-1"><strong>Email:</strong> {{ customer_email }}</p>
+          <p class="mb-1"><strong>Converted At:</strong> {{ lead.converted_at }}</p>
+          <a href="{{ customer_edit_link }}" class="btn btn-sm btn-primary mt-2" target="_blank"><i class="fa-solid fa-user"></i> View Customer Account</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

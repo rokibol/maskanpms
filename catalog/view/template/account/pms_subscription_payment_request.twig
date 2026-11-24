@@ -4,6 +4,7 @@
     .payment-request-container {
         max-width: 700px;
         margin: 0 auto;
+        padding: 0 15px 60px 15px;   /* 15px side, 60px bottom gap before footer */
     }
     .payment-request-card {
         background: white;
@@ -184,6 +185,171 @@
         height: 16px;
         border-width: 2px;
     }
+        /* ============================================================
+       Mobile — compact spacing so card never hits footer
+       ============================================================ */
+    @media (max-width: 767.98px) {
+        .payment-request-container {
+            padding: 0 10px 80px 10px;    /* more bottom gap on mobile */
+        }
+        .payment-request-header {
+            padding: 18px 20px;
+        }
+        .payment-request-header h2 {
+            font-size: 1.15rem;
+        }
+        .payment-request-header p {
+            font-size: 0.82rem;
+        }
+        .payment-request-body {
+            padding: 18px 20px;
+        }
+        .info-summary {
+            padding: 12px;
+            margin-bottom: 18px;
+        }
+        .info-row {
+            font-size: 0.82rem;
+            padding: 6px 0;
+        }
+        .info-value {
+            font-size: 0.85rem;
+        }
+        .info-row .info-value[style*="20px"] {
+            font-size: 1.05rem !important;   /* total amount size on phone */
+        }
+        .bkash-info {
+            padding: 12px;
+        }
+        .bkash-number {
+            font-size: 1.4rem;
+        }
+        .form-group label {
+            font-size: 0.82rem;
+        }
+        .form-control {
+            font-size: 0.85rem;
+            padding: 9px 10px;
+        }
+        .btn-submit {
+            font-size: 0.92rem;
+            padding: 12px;
+        }
+        .btn-back {
+            font-size: 0.85rem;
+            padding: 10px;
+        }
+        .note-text {
+            font-size: 0.72rem;
+        }
+    }
+
+    /* Very small phones (<380px) */
+    @media (max-width: 379.98px) {
+        .payment-request-container {
+            padding: 0 8px 100px 8px;
+        }
+        .payment-request-header {
+            padding: 14px 16px;
+        }
+        .payment-request-body {
+            padding: 14px 16px;
+        }
+        .bkash-number {
+            font-size: 1.2rem;
+        }
+    }
+        /* ============================================================
+       Call Center / Customer Care Info block
+       ============================================================ */
+    .callcenter-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: #f0f8f4;
+        border: 1px solid #d1e7d9;
+        border-radius: 8px;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+    }
+    .callcenter-info .cc-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1 1 220px;
+        min-width: 0;
+    }
+    .callcenter-info .cc-icon {
+        width: 38px;
+        height: 38px;
+        background: #1F8A4D;
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+    .callcenter-info .cc-text {
+        min-width: 0;
+    }
+    .callcenter-info .cc-title {
+        font-weight: 700;
+        color: #0B3C5D;
+        font-size: 0.9rem;
+        line-height: 1.2;
+    }
+    .callcenter-info .cc-sub {
+        font-size: 0.72rem;
+        color: #6c757d;
+        margin-top: 2px;
+        line-height: 1.35;
+    }
+    .callcenter-info .cc-call-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #0B3C5D;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        white-space: nowrap;
+        transition: background 0.2s ease;
+    }
+    .callcenter-info .cc-call-btn:hover {
+        background: #1F8A4D;
+        color: #ffffff;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 575.98px) {
+        .callcenter-info {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 12px;
+        }
+        .callcenter-info .cc-left {
+            flex: 1 1 auto;
+        }
+        .callcenter-info .cc-call-btn {
+            width: 100%;
+            justify-content: center;
+            font-size: 0.9rem;
+            padding: 10px 12px;
+        }
+        .callcenter-info .cc-title {
+            font-size: 0.85rem;
+        }
+        .callcenter-info .cc-sub {
+            font-size: 0.7rem;
+        }
+    }
 </style>
 
 <div class="container payment-request-container">
@@ -236,6 +402,23 @@
                 <div style="font-size: 14px; color: #555;">Send payment to this bKash number:</div>
                 <div class="bkash-number">{{ bkash_number }}</div>
                 <div style="font-size: 12px; color: #666;">Reference: <strong>{{ project_name|slice(0, 10) }}</strong></div>
+            </div>
+
+            <!-- Call Center / Customer Care Info -->
+            <div class="callcenter-info">
+                <div class="cc-left">
+                    <div class="cc-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div class="cc-text">
+                        <div class="cc-title">Need help or have a question?</div>
+                        <div class="cc-sub">Call our customer care for payment issues or emergencies.</div>
+                    </div>
+                </div>
+                <a href="tel:{{ callcenter_number_raw|default('+8801700000000') }}" class="cc-call-btn">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span>{{ callcenter_number|default('+880 1700-000000') }}</span>
+                </a>
             </div>
             
             <!-- Payment Form -->

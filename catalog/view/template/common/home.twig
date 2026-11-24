@@ -1,7 +1,1317 @@
-{{ header }}
-<div id="common-home" class="container">
-  <div class="row">{{ column_left }}
-    <div id="content" class="col">{{ content_top }}{{ content_bottom }}</div>
-    {{ column_right }}</div>
-</div>
-{{ footer }}
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ==================== PRIMARY SEO ==================== -->
+    <title>Maskan PMS | Property Management Software Bangladesh</title>
+    <meta name="description" content="Maskan PMS is a complete real estate and property management software for developers in Bangladesh. Manage shareholders, installments, and apartment bills easily.">
+    <meta name="keywords" content="property management software Bangladesh, real estate management system, apartment management software Dhaka, shareholder management software, installment collection software, PMS software Bangladesh, Maskan PMS, maintenance billing software, bKash payment integration real estate">
+    <meta name="author" content="Maskan PMS">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="Bengali">
+    <meta name="geo.region" content="BD">
+    <meta name="geo.placename" content="Dhaka, Bangladesh">
+    <link rel="canonical" href="https://maskanpms.com/">
+    <link rel="alternate" hreflang="bn-BD" href="https://maskanpms.com/">
+    <link rel="alternate" hreflang="en" href="https://maskanpms.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://maskanpms.com/">
+
+    <!-- ==================== OPEN GRAPH (Facebook, LinkedIn) ==================== -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Maskan PMS">
+    <meta property="og:title" content="Maskan PMS | Real Estate & Property Management Software">
+    <meta property="og:description" content="A complete PMS solution for real estate developers and property managers in Bangladesh. From land purchase to apartment maintenance, manage everything in one platform.">
+    <meta property="og:url" content="https://maskanpms.com/">
+    <meta property="og:image" content="https://maskanpms.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Maskan PMS Dashboard Preview">
+    <meta property="og:locale" content="en_US">
+
+    <!-- ==================== TWITTER CARD ==================== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@maskanpms">
+    <meta name="twitter:creator" content="@maskanpms">
+    <meta name="twitter:title" content="Maskan PMS | Complete Property Management System">
+    <meta name="twitter:description" content="Bangladesh's #1 PMS software for real estate developers. Manage shareholders, installments, bills, and reports in one place.">
+    <meta name="twitter:image" content="https://maskanpms.com/og-image.jpg">
+
+    <!-- ==================== THEME & ICONS ==================== -->
+    <meta name="theme-color" content="#0B3C5D">
+    <meta name="msapplication-TileColor" content="#0B3C5D">
+    <link rel="icon" href="{{ logo }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ logo }}">
+
+    <!-- ==================== PRECONNECT (Performance) ==================== -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- ==================== STYLES ==================== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="{{ jquery }}" type="text/javascript"></script>
+    <script src="catalog/view/javascript/common.js" type="text/javascript"></script>
+
+    <!-- ==================== AI / STRUCTURED DATA (Schema.org JSON-LD) ==================== -->
+    <!-- Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Maskan PMS",
+      "alternateName": "Maskan Property Management System",
+      "url": "https://maskanpms.com/",
+      "logo": "https://maskanpms.com/logo_fav.svg",
+      "description": "Maskan PMS is a complete property management software for real estate developers and property managers in Bangladesh, covering the entire lifecycle from land purchase to apartment maintenance.",
+      "foundingDate": "2025",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dhaka",
+        "addressRegion": "Dhaka",
+        "addressCountry": "BD"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+880-1700-000000",
+        "contactType": "customer support",
+        "areaServed": "BD",
+        "availableLanguage": ["Bengali", "English"]
+      },
+      "sameAs": [
+        "https://www.facebook.com/maskanpms",
+        "https://www.linkedin.com/company/maskanpms",
+        "https://twitter.com/maskanpms"
+      ]
+    }
+    </script>
+
+    <!-- WebSite (with search action) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Maskan PMS",
+      "url": "https://maskanpms.com/",
+      "inLanguage": "bn-BD",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://maskanpms.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Software Application -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Maskan PMS",
+      "operatingSystem": "Web (Cloud-based)",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Property Management Software",
+      "description": "A complete real estate development and property management platform for Bangladeshi developers, managers, accountants, and shareholders. Includes land management, shareholder management, installment collection, building development, apartment allocation, monthly bill generation, maintenance billing, and financial reporting.",
+      "url": "https://maskanpms.com/",
+      "screenshot": "https://maskanpms.com/og-image.jpg",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BDT",
+        "description": "Free demo available. Subscription pricing per apartment."
+      },
+      "featureList": [
+        "Real-time expense tracking",
+        "Easy payment management with bKash/Nagad",
+        "Monthly bills and statements",
+        "Shareholder ownership tracking",
+        "Installment collection",
+        "Construction expense management",
+        "Apartment allocation",
+        "Maintenance and utility billing",
+        "Role-based access control",
+        "Financial reporting"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "25"
+      }
+    }
+    </script>
+
+    <!-- FAQ Page (for AI search results) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Maskan PMS কী?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Maskan PMS হলো বাংলাদেশের রিয়েল এস্টেট ডেভেলপারদের জন্য একটি সম্পূর্ণ প্রপার্টি ম্যানেজমেন্ট সিস্টেম, যেখানে জমি কেনা, শেয়ারহোল্ডার ম্যানেজমেন্ট, কিস্তি কালেকশন, বিল্ডিং ডেভেলপমেন্ট, অ্যাপার্টমেন্ট বিল এবং মেইনটেনেন্স—সবকিছু এক প্ল্যাটফর্মে ম্যানেজ করা যায়।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Maskan PMS-এ bKash বা Nagad দিয়ে পেমেন্ট করা যায়?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "হ্যাঁ, Maskan PMS-এ bKash, Nagad, Rocket এবং ব্যাংক ট্রান্সফার—সব পেমেন্ট মেথড সাপোর্ট করে। শেয়ারহোল্ডাররা ঘরে বসেই কিস্তি পরিশোধ করতে পারেন।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Maskan PMS কীভাবে শেয়ারহোল্ডার ম্যানেজমেন্ট করে?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Maskan PMS-এ প্রতিটি শেয়ারহোল্ডারের ইউনিট, পার্সেন্টেজ, বিনিয়োগ, কিস্তি, বকেয়া এবং পেমেন্ট হিস্ট্রি স্বচ্ছভাবে ট্র্যাক করা যায়। প্রতিটি শেয়ারহোল্ডারের জন্য আলাদা ড্যাশবোর্ড আছে।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Maskan PMS-এর ফ্রি ডেমো কীভাবে পাব?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "হোমপেজের 'Get Demo' বাটনে ক্লিক করে আপনার নাম, ফোন নাম্বার ও প্রজেক্টের ধরন দিলে ১০ মিনিটের মধ্যে একটি ফ্রি ডেমো সেশন বুক করা যাবে।"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://maskanpms.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Features",
+          "item": "https://maskanpms.com/#features"
+        }
+      ]
+    }
+    </script>
+
+    <!-- ==================== STYLES ==================== -->
+    <style>
+        :root {
+            --primary-dark: #0B3C5D;
+            --primary-green: #1F8A4D;
+            --bg-light: #F5F7FA;
+            --text-dark: #374151;
+            --text-muted: #6B7280;
+        }
+
+        body {
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* Custom Navbar */
+        .pms-navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .logo-img {
+            width: 30px;
+            height: auto;
+        }
+
+        .pms-navbar .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pms-navbar .nav-link {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin: 0 10px;
+        }
+
+        .pms-navbar .nav-link:hover {
+            color: var(--primary-green);
+        }
+
+        .pms-navbar .nav-link i {
+            margin-right: 6px;
+            color: var(--primary-green);
+            font-size: 0.9rem;
+        }
+
+        .pms-auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pms-auth-buttons .btn-login {
+            border: 1px solid var(--primary-dark);
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .pms-auth-buttons .btn-login:hover {
+            background: var(--primary-dark);
+            color: #fff;
+        }
+        .pms-auth-buttons .btn-demo {
+            background: transparent;
+            color: var(--primary-green);
+            border: 1px solid var(--primary-green);
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .pms-auth-buttons .btn-demo:hover {
+            background: var(--primary-green);
+            color: #fff;
+        }
+        /* ============================================================
+		   NAVBAR — Desktop (default) refinement
+		   ============================================================ */
+		.pms-navbar .navbar-nav {
+			gap: 4px;
+		}
+		.pms-navbar .nav-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			border-radius: 8px;
+			padding: 8px 14px;
+			transition: background 0.2s ease, color 0.2s ease;
+		}
+		.pms-navbar .nav-link:hover {
+			background: rgba(31, 138, 77, 0.08);
+			color: var(--primary-green);
+		}
+		.pms-navbar .nav-link.active {
+			background: rgba(31, 138, 77, 0.12);
+			color: var(--primary-green);
+			font-weight: 600;
+		}
+
+		/* ============================================================
+		   MOBILE — Collapse into a professional drawer menu
+		   ============================================================ */
+		@media (max-width: 991.98px) {
+			/* Collapse container: card-like, with padding and rounded corners */
+			.pms-navbar .navbar-collapse {
+				background: #ffffff;
+				border: 1px solid #e5e7eb;
+				border-radius: 12px;
+				box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+				margin-top: 14px;
+				padding: 12px;
+				overflow: hidden;
+				animation: menuSlideDown 0.25s ease-out;
+			}
+
+			@keyframes menuSlideDown {
+				from { opacity: 0; transform: translateY(-8px); }
+				to { opacity: 1; transform: translateY(0); }
+			}
+
+			/* Nav links: 2-column × 2-row grid on mobile */
+			.pms-navbar .navbar-nav {
+				width: 100%;
+				display: grid !important;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 8px;
+				margin: 0;
+			}
+			.pms-navbar .navbar-nav .nav-item {
+				width: auto;
+				margin: 0;
+			}
+			.pms-navbar .navbar-nav .nav-item + .nav-item {
+				border-top: none;      /* remove stacked divider */
+			}
+			.pms-navbar .navbar-nav .nav-link {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				width: 100%;
+				padding: 12px 10px;
+				border-radius: 10px;
+				font-size: 0.88rem;
+				font-weight: 500;
+				color: var(--text-dark);
+				gap: 8px;
+				background: #f8fafc;
+				border: 1px solid #e5e7eb;
+				transition: all 0.2s ease;
+				white-space: nowrap;
+			}
+			.pms-navbar .navbar-nav .nav-link i {
+				width: auto;
+				font-size: 0.95rem;
+				color: var(--primary-green);
+				margin-right: 0;
+			}
+			.pms-navbar .navbar-nav .nav-link:hover {
+				background: rgba(31, 138, 77, 0.08);
+				border-color: var(--primary-green);
+				color: var(--primary-green);
+				transform: translateY(-1px);
+			}
+
+			/* Divider between nav links and auth buttons */
+			.mobile-menu-divider {
+				height: 1px;
+				background: #e5e7eb;
+				margin: 10px 4px 14px;
+			}
+
+			/* Auth buttons: full width, stacked, nice spacing */
+			.pms-auth-buttons {
+				flex-direction: column;
+				align-items: stretch;
+				width: 100%;
+				gap: 10px;
+				margin-top: 0;
+				margin-left: 0 !important;
+			}
+			.pms-auth-buttons .btn-login,
+			.pms-auth-buttons .btn-demo {
+				width: 100%;
+				justify-content: center;
+				padding: 12px 16px;
+				font-size: 0.95rem;
+				border-radius: 10px;
+			}
+			.pms-auth-buttons .btn-demo {
+				background: var(--primary-green);
+				color: #ffffff;
+				border-color: var(--primary-green);
+			}
+			.pms-auth-buttons .btn-demo:hover {
+				background: #19753e;
+				border-color: #19753e;
+			}
+
+			/* Hamburger button: subtle tint so it looks clickable */
+			.pms-navbar .navbar-toggler {
+				border: 1px solid #e5e7eb;
+				padding: 6px 10px;
+				border-radius: 8px;
+			}
+			.pms-navbar .navbar-toggler:focus {
+				box-shadow: 0 0 0 3px rgba(31, 138, 77, 0.15);
+			}
+		}
+		@media (max-width: 379.98px) {
+			.pms-navbar .navbar-nav .nav-link {
+				font-size: 0.8rem;
+				padding: 10px 8px;
+				gap: 6px;
+			}
+			.pms-navbar .navbar-nav .nav-link i {
+				font-size: 0.85rem;
+			}
+		}
+
+        /* Hero */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-green) 100%);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-title { font-size: 2.5rem; font-weight: 700; line-height: 1.3; margin-bottom: 20px; }
+        .hero-subtitle { font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px; line-height: 1.6; }
+
+        .hero-feature-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        .hero-feature-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #fff;
+            transition: background 0.2s ease;
+        }
+        .hero-feature-badge:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .hero-feature-badge i {
+            color: #B8E4C7;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 575.98px) {
+            .hero-feature-badges {
+                gap: 8px;
+            }
+            .hero-feature-badge {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Form Card */
+        .lead-form-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            color: var(--text-dark);
+            border-top: 5px solid var(--primary-green);
+        }
+        .lead-form-card h3 {
+            font-size: 1.4rem; font-weight: 700; color: var(--primary-dark);
+            margin-bottom: 20px; text-align: center;
+        }
+        .form-control, .form-select {
+            padding: 12px 15px; border-radius: 8px;
+            border: 1px solid #D1D5DB; font-size: 0.95rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(31, 138, 77, 0.1);
+        }
+        .btn-submit {
+            background: var(--primary-green); color: white;
+            padding: 12px; font-size: 1.05rem; font-weight: 600;
+            border-radius: 8px; width: 100%; border: none;
+            transition: all 0.2s ease;
+        }
+        .btn-submit:hover {
+            background: #19753e; color: white; transform: translateY(-2px);
+        }
+
+        /* Lifecycle */
+        .lifecycle-section { padding: 80px 0; background: white; }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: #e5e7eb;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        .timeline-container.left { left: 0; }
+        .timeline-container.right { left: 50%; }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            border: 4px solid var(--primary-green);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .timeline-container.right::after { left: -10px; }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: var(--bg-light);
+            position: relative;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-dark);
+        }
+        .timeline-content h4 {
+            font-weight: 700; color: var(--primary-dark);
+            font-size: 1.1rem; margin-bottom: 5px;
+        }
+        .timeline-content p {
+            font-size: 0.9rem; color: var(--text-muted); margin: 0;
+        }
+
+        /* Features */
+        .features-section { padding: 80px 0; background: var(--bg-light); }
+        .feature-card {
+            background: white; border-radius: 10px; padding: 30px;
+            height: 100%; border: 1px solid #e5e7eb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+            border-color: var(--primary-green);
+        }
+        .feature-icon-wrapper {
+            width: 60px; height: 60px;
+            background: rgba(11, 60, 93, 0.05);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+        .feature-card h4 {
+            font-size: 1.15rem; font-weight: 700;
+            color: var(--primary-dark); margin-bottom: 10px;
+        }
+        .feature-card p {
+            font-size: 0.9rem; color: var(--text-muted);
+            margin: 0; line-height: 1.6;
+        }
+
+        /* ============================================================
+           MOBILE (≤768px) — Timeline becomes a vertical list of cards
+           with NO markers and NO left gap.
+           ============================================================ */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 1.75rem; }
+            .hero-subtitle { font-size: 0.95rem; }
+            .hero-section { padding: 50px 0; }
+            .lifecycle-section { padding: 0 0; }
+            .features-section { padding: 50px 0; }
+
+            .timeline::after {
+                display: none !important;
+            }
+
+            .timeline-container,
+            .timeline-container.left,
+            .timeline-container.right {
+                width: 100% !important;
+                left: 0 !important;
+                padding: 0 0 14px 0 !important;
+            }
+
+            .timeline-container::after,
+            .timeline-container.left::after,
+            .timeline-container.right::after {
+                display: none !important;
+            }
+
+            .timeline-content {
+                padding: 16px 18px !important;
+                border-left: 4px solid var(--primary-green) !important;
+                border-radius: 10px !important;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+                background: #fff !important;
+            }
+            .timeline-content h4 {
+                font-size: 1rem !important;
+                margin-bottom: 6px !important;
+                line-height: 1.35 !important;
+            }
+            .timeline-content p {
+                font-size: 0.85rem !important;
+                line-height: 1.5 !important;
+            }
+        }
+
+        @media (max-width: 379.98px) {
+            .timeline-content {
+                padding: 14px 14px !important;
+            }
+            .timeline-content h4 {
+                font-size: 0.92rem !important;
+            }
+            .timeline-content p {
+                font-size: 0.8rem !important;
+            }
+        }
+		/* ============================================================
+		   FOOTER
+		   ============================================================ */
+		.pms-footer {
+			background: #0B1320;   /* very dark navy for depth */
+			color: #d1d5db;
+			padding: 60px 0 20px;
+			margin-top: 80px;
+			font-size: 0.9rem;
+			position: relative;
+		}
+		.pms-footer::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 4px;
+			background: linear-gradient(90deg, var(--primary-dark), var(--primary-green), var(--primary-dark));
+		}
+
+		/* Brand column */
+		.pms-footer-brand .footer-logo {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			text-decoration: none;
+			color: #fff;
+			font-size: 1.4rem;
+			font-weight: 800;
+			margin-bottom: 14px;
+		}
+		.pms-footer-brand .footer-logo img {
+			width: 32px;
+			height: 32px;
+		}
+		.pms-footer-brand .footer-logo .brand-accent {
+			color: var(--primary-green);
+		}
+		.pms-footer-brand .footer-tagline {
+			color: #9ca3af;
+			line-height: 1.65;
+			font-size: 0.85rem;
+			margin-bottom: 18px;
+			max-width: 360px;
+		}
+
+		/* Social icons */
+		.pms-footer-brand .footer-social {
+			display: flex;
+			gap: 10px;
+		}
+		.pms-footer-brand .footer-social a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 38px;
+			height: 38px;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.08);
+			color: #fff;
+			font-size: 0.9rem;
+			text-decoration: none;
+			transition: all 0.2s ease;
+		}
+		.pms-footer-brand .footer-social a:hover {
+			background: var(--primary-green);
+			transform: translateY(-2px);
+		}
+
+		/* Section headings */
+		.pms-footer .footer-heading {
+			color: #fff;
+			font-size: 0.95rem;
+			font-weight: 700;
+			margin-bottom: 16px;
+			letter-spacing: 0.3px;
+			text-transform: uppercase;
+		}
+
+		/* Link lists */
+		.pms-footer .footer-links,
+		.pms-footer .footer-contact {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
+		.pms-footer .footer-links li,
+		.pms-footer .footer-contact li {
+			margin-bottom: 10px;
+			line-height: 1.5;
+		}
+		.pms-footer .footer-links a,
+		.pms-footer .footer-contact a {
+			color: #9ca3af;
+			text-decoration: none;
+			font-size: 0.85rem;
+			transition: color 0.2s ease, padding-left 0.2s ease;
+		}
+		.pms-footer .footer-links a:hover,
+		.pms-footer .footer-contact a:hover {
+			color: var(--primary-green);
+			padding-left: 3px;
+		}
+		.pms-footer .footer-contact li {
+			display: flex;
+			align-items: flex-start;
+			gap: 10px;
+			color: #9ca3af;
+			font-size: 0.85rem;
+		}
+		.pms-footer .footer-contact li i {
+			color: var(--primary-green);
+			font-size: 0.9rem;
+			margin-top: 3px;
+			width: 16px;
+			flex-shrink: 0;
+		}
+
+		/* Bottom bar */
+		.pms-footer .footer-bottom {
+			border-top: 1px solid rgba(255, 255, 255, 0.08);
+			margin-top: 40px;
+			padding-top: 20px;
+			font-size: 0.82rem;
+			color: #9ca3af;
+		}
+		.pms-footer .footer-bottom strong {
+			color: #fff;
+		}
+		.pms-footer .footer-legal-links {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			display: inline-flex;
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: 18px;
+		}
+		.pms-footer .footer-legal-links a {
+			color: #9ca3af;
+			text-decoration: none;
+			transition: color 0.2s ease;
+		}
+		.pms-footer .footer-legal-links a:hover {
+			color: var(--primary-green);
+		}
+		.pms-footer .footer-credit {
+			color: #6b7280;
+		}
+		.pms-footer .footer-credit a {
+			color: #fff;
+			font-weight: 600;
+			text-decoration: none;
+		}
+		.pms-footer .footer-credit a:hover {
+			color: var(--primary-green);
+		}
+
+		/* Mobile */
+		@media (max-width: 767.98px) {
+			.pms-footer {
+				padding: 40px 0 16px;
+				margin-top: 50px;
+			}
+			.pms-footer-brand .footer-tagline {
+				font-size: 0.8rem;
+			}
+			.pms-footer .footer-heading {
+				font-size: 0.85rem;
+				margin-top: 12px;
+			}
+			.pms-footer .footer-legal-links {
+				justify-content: center;
+				width: 100%;
+				gap: 12px;
+				margin-top: 8px;
+			}
+			.pms-footer .footer-credit {
+				width: 100%;
+				text-align: center;
+				margin-top: 4px;
+			}
+		}
+    /* Lead form alert box */
+    .lead-alert {
+        display: none;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        margin-bottom: 16px;
+        line-height: 1.45;
+    }
+    .lead-alert.show { display: block; }
+    .lead-alert.danger {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+    }
+    .lead-alert.success {
+        background: #f0fdf4;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+    }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg pms-navbar" aria-label="Main navigation">
+        <div class="container">
+            <a href="{{ home_url }}" class="navbar-brand" aria-label="Maskan PMS Home">
+                <img src="{{ logo }}" alt="Maskan PMS Logo" class="logo-img" width="30" height="30">
+                MASKAN <span>PMS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-home" aria-hidden="true"></i> হোম</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ features }}"><i class="fas fa-star" aria-hidden="true"></i> ফিচারসমূহ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ faq }}"><i class="fas fa-question-circle" aria-hidden="true"></i> সাধারণ প্রশ্ন</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ contact }}"><i class="fas fa-envelope" aria-hidden="true"></i> যোগাযোগ</a>
+                    </li>
+                </ul>
+				<!-- Divider only visible on mobile -->
+				<div class="mobile-menu-divider d-lg-none"></div>
+                <div class="pms-auth-buttons ms-lg-3">
+                    <a href="{{ login }}" class="btn-login">
+                        <i class="fas fa-right-to-bracket" aria-hidden="true"></i> লগইন
+                    </a>
+                    <a href="#demo-form" class="btn-demo">
+                        <i class="fas fa-play-circle" aria-hidden="true"></i> Get Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <main>
+        <section class="hero-section" id="demo-form" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 mb-5 mb-lg-0">
+                        <h1 class="hero-title" id="hero-title">Real Estate Development & Property Management System</h1>
+                        <p class="hero-subtitle">Maskan PMS-এর মাধ্যমে ল্যান্ড পারচেজ থেকে শুরু করে শেয়ারহোল্ডার ম্যানেজমেন্ট, কিস্তি কালেকশন, বিল্ডিং ডেভেলপমেন্ট এবং অ্যাপার্টমেন্ট মেইনটেনেন্স—সবকিছু এখন এক প্ল্যাটফর্মে।</p>
+
+                        <div class="hero-feature-badges" role="list">
+                            <span class="hero-feature-badge" role="listitem">
+                                <i class="fas fa-chart-line" aria-hidden="true"></i> রিয়েল-টাইম খরচ ট্র্যাকিং
+                            </span>
+                            <span class="hero-feature-badge" role="listitem">
+                                <i class="fas fa-credit-card" aria-hidden="true"></i> সহজ পেমেন্ট ম্যানেজমেন্ট
+                            </span>
+                            <span class="hero-feature-badge" role="listitem">
+                                <i class="fas fa-file-invoice" aria-hidden="true"></i> মাসিক বিল ও স্টেটমেন্ট
+                            </span>
+                            <span class="hero-feature-badge" role="listitem">
+                                <i class="fas fa-users" aria-hidden="true"></i> শেয়ারহোল্ডার মালিকানা ট্র্যাকিং
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="lead-form-card">
+                            <h2 class="h3">ফ্রি ডেমো বুক করুন</h2>
+                            <p class="text-muted text-center mb-4" style="font-size: 0.9rem;">আপনার পুরো ডেভেলপমেন্ট প্রজেক্ট কীভাবে সিস্টেমে ম্যানেজ হবে তা ১০ মিনিটে দেখুন।</p>
+
+                            <form id="demo-lead-form" action="{{ lead_save_url }}" method="post" aria-label="Demo request form" novalidate>
+                                <div id="lead-alert" class="lead-alert" role="alert" aria-live="assertive"></div>
+
+                                <div class="mb-3">
+                                    <label for="input-name" class="visually-hidden">আপনার নাম</label>
+                                    <input type="text" id="input-name" name="name" class="form-control" placeholder="আপনার নাম (Full Name)" required autocomplete="name">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="input-phone" class="visually-hidden">মোবাইল নাম্বার</label>
+                                    <input type="tel" id="input-phone" name="phone" class="form-control" placeholder="মোবাইল নাম্বার (Phone Number)" required autocomplete="tel">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="input-project-name" class="visually-hidden">প্রজেক্টের নাম</label>
+                                    <input type="text" id="input-project-name" name="project_name" class="form-control" placeholder="প্রজেক্টের নাম (Project Name)" autocomplete="off">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="input-project-type" class="visually-hidden">প্রজেক্টের ধরন</label>
+                                    <select id="input-project-type" name="project_type" class="form-select" required>
+                                        <option value="" selected disabled>আপনার প্রজেক্টের ধরন?</option>
+                                        <option value="new">নতুন প্রজেক্ট (নির্মাণাধীন)</option>
+                                        <option value="ongoing">চলমান প্রজেক্ট</option>
+                                        <option value="completed">সম্পন্ন প্রজেক্ট (মেইনটেনেন্স)</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-submit" id="lead-submit-btn">ফ্রি ডেমো পান</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIFECYCLE -->
+        <section class="lifecycle-section" id="lifecycle" aria-labelledby="lifecycle-title">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold" id="lifecycle-title" style="color: var(--primary-dark);">Maskan PMS-এ যা যা ম্যানেজ করা যায়</h2>
+                    <p class="text-muted">প্রপার্টি ডেভেলপমেন্টের প্রতিটি ধাপ এখন এক ড্যাশবোর্ডে</p>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-container left">
+                        <div class="timeline-content">
+                            <h4>১. প্রজেক্ট ও ল্যান্ড ম্যানেজমেন্ট</h4>
+                            <p>জমি কেনা থেকে শুরু করে প্রজেক্টের সব ফেজ, খরচ এবং পার্টনারশিপের হিসাব রাখুন।</p>
+                        </div>
+                    </article>
+                    <article class="timeline-container right">
+                        <div class="timeline-content">
+                            <h4>২. শেয়ারহোল্ডার ও কিস্তি (Installment) কালেকশন</h4>
+                            <p>শেয়ারহোল্ডার যুক্ত করুন, তাদের কিস্তি ও পেমেন্ট ফেজ ট্র্যাক করুন এবং অনলাইন পেমেন্ট গ্রহণ করুন।</p>
+                        </div>
+                    </article>
+                    <article class="timeline-container left">
+                        <div class="timeline-content">
+                            <h4>৩. ডেভেলপমেন্ট খরচ (Construction Expense)</h4>
+                            <p>বিল্ডিং নির্মাণের ফেজ অনুযায়ী কন্ট্রাক্টর, সাপ্লায়ার বিল, ইনভয়েস এবং খরচের হিসাব রাখুন।</p>
+                        </div>
+                    </article>
+                    <article class="timeline-container right">
+                        <div class="timeline-content">
+                            <h4>৪. অ্যাপার্টমেন্ট অ্যালোকেশন</h4>
+                            <p>প্রজেক্ট শেষে শেয়ারহোল্ডারদের ইউনিট বরাদ্দ (Allocation) দিন এবং বকেয়া হিসাব বুঝিয়ে দিন।</p>
+                        </div>
+                    </article>
+                    <article class="timeline-container left">
+                        <div class="timeline-content">
+                            <h4>৫. মেইনটেনেন্স ও ইউটিলিটি বিল</h4>
+                            <p>নির্মাণ শেষে অ্যাপার্টমেন্টের মেইনটেনেন্স, বিদ্যুৎ, পানি ও সিকিউরিটির মাসিক বিল ম্যানেজ করুন।</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features-section" id="features" aria-labelledby="features-title">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold" id="features-title" style="color: var(--primary-dark);">মূল ফিচারসমূহ (Key Modules)</h2>
+                    <p class="text-muted">ডেভেলপার এবং ম্যানেজারদের জন্য একটি সম্পূর্ণ সলিউশন</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <div class="feature-icon-wrapper"><i class="fas fa-users" aria-hidden="true"></i></div>
+                            <h4>শেয়ারহোল্ডার ম্যানেজমেন্ট</h4>
+                            <p>আনলিমিটেড শেয়ারহোল্ডার যুক্ত করুন। কার কত ইউনিট বা পার্সেন্টেজ শেয়ার আছে, তার স্বচ্ছ হিসাব রাখুন।</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <div class="feature-icon-wrapper"><i class="fas fa-hand-holding-dollar" aria-hidden="true"></i></div>
+                            <h4>স্মার্ট কিস্তি কালেকশন</h4>
+                            <p>পেমেন্ট ফেজ অনুযায়ী শেয়ারহোল্ডারদের কিস্তি ট্র্যাক করুন। bKash, Nagad এবং ব্যাংক ট্রান্সফারের মাধ্যমে পেমেন্ট নিন।</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <div class="feature-icon-wrapper"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i></div>
+                            <h4>খরচ ও ইনভয়েস</h4>
+                            <p>নির্মাণ সামগ্রী, কন্ট্রাক্টর বিল এবং সাপ্লায়ারদের ইনভয়েস সংরক্ষণ করুন। ডকুমেন্ট আপলোডের সুবিধা।</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <div class="feature-icon-wrapper"><i class="fas fa-building" aria-hidden="true"></i></div>
+                            <h4>অ্যাপার্টমেন্ট ও বিল জেনারেশন</h4>
+                            <p>সব অ্যাপার্টমেন্টের জন্য একসাথে বিল তৈরি করুন মাত্র কয়েক সেকেন্ডে। কোনো ম্যানুয়াল হিসাব ছাড়াই।</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <div class="feature-icon-wrapper"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+                            <h4>রোল-বেসড অ্যাক্সেস</h4>
+                            <p>ম্যানেজার, অ্যাকাউন্ট্যান্ট এবং শেয়ারহোল্ডার—সবার জন্য আলাদা ড্যাশবোর্ড। যার যেটা দেখা উচিত, সে শুধু সেটাই দেখবে।</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <div class="feature-icon-wrapper"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+                            <h4>ফাইন্যান্সিয়াল রিপোর্ট</h4>
+                            <p>মোট খরচ, কালেকশন, বকেয়া এবং প্রজেক্টের লাভ-ক্ষতির রিয়েল-টাইম রিপোর্ট এক ক্লিকে ডাউনলোড করুন।</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+	<!-- ==================== FOOTER ==================== -->
+    <footer class="pms-footer" role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Brand Column -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pms-footer-brand">
+                        <a href="#" class="footer-logo" aria-label="Maskan PMS Home">
+                            <img src="{{ logo }}" alt="Maskan PMS Logo" width="32" height="32">
+                            <span>MASKAN <span class="brand-accent">PMS</span></span>
+                        </a>
+                        <p class="footer-tagline">
+                            বাংলাদেশের রিয়েল এস্টেট ডেভেলপার ও প্রপার্টি ম্যানেজারদের জন্য সম্পূর্ণ প্রপার্টি ম্যানেজমেন্ট প্ল্যাটফর্ম। জমি কেনা থেকে অ্যাপার্টমেন্ট মেইনটেনেন্স—সবকিছু এক জায়গায়।
+                        </p>
+                        <div class="footer-social">
+                            <a href="https://www.facebook.com/maskanpms" target="_blank" rel="noopener nofollow" aria-label="Facebook">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/company/maskanpms" target="_blank" rel="noopener nofollow" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://twitter.com/maskanpms" target="_blank" rel="noopener nofollow" aria-label="Twitter / X">
+                                <i class="fab fa-x-twitter" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.youtube.com/@maskanpms" target="_blank" rel="noopener nofollow" aria-label="YouTube">
+                                <i class="fab fa-youtube" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h3 class="footer-heading">দ্রুত লিংক</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">হোম</a></li>
+                        <li><a href="#features">ফিচারসমূহ</a></li>
+                        <li><a href="#lifecycle">কীভাবে কাজ করে</a></li>
+                        <li><a href="#faq">সাধারণ প্রশ্ন</a></li>
+                        <li><a href="#contact">যোগাযোগ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Product / Solutions -->
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h3 class="footer-heading">প্রোডাক্ট</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">শেয়ারহোল্ডার ম্যানেজমেন্ট</a></li>
+                        <li><a href="#features">কিস্তি কালেকশন</a></li>
+                        <li><a href="#features">মাসিক বিল জেনারেশন</a></li>
+                        <li><a href="#features">ফাইন্যান্সিয়াল রিপোর্ট</a></li>
+                        <li><a href="#features">bKash/Nagad ইন্টিগ্রেশন</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="footer-heading">যোগাযোগ</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-location-dot" aria-hidden="true"></i>
+                            <span>ঢাকা, বাংলাদেশ</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:hello@maskanpms.com">hello@maskanpms.com</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <a href="tel:+8801700000000">+880 1775-141572</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <span>শনি – বৃহস্পতি, সকাল ১০টা – সন্ধ্যা ৭টা</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <div class="row align-items-center gy-2">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">
+                            &copy; {{ "now"|date("Y") }} <strong>Maskan PMS</strong>. সর্বস্বত্ব সংরক্ষিত।
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <ul class="footer-legal-links">
+                            <li><a href="#privacy">প্রাইভেসি পলিসি</a></li>
+                            <li><a href="#terms">শর্তাবলী</a></li>
+                            <li class="footer-credit">
+                                Developed by
+                                <a href="https://www.teklios.com" target="_blank" rel="noopener">
+                                    <strong>Teklio Technologies</strong>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+		<script type="application/ld+json">
+			{
+			  "@context": "https://schema.org",
+			  "@type": "Organization",
+			  "name": "Maskan PMS",
+			  "url": "https://maskanpms.com/",
+			  "logo": "https://maskanpms.com/logo_fav.svg",
+			  "email": "hello@maskanpms.com",
+			  "telephone": "+880-1700-000000",
+			  "address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Dhaka",
+				"addressCountry": "BD"
+			  },
+			  "sameAs": [
+				"https://www.facebook.com/maskanpms",
+				"https://www.linkedin.com/company/maskanpms",
+				"https://twitter.com/maskanpms",
+				"https://www.youtube.com/@maskanpms"
+			  ],
+			  "developer": {
+				"@type": "Organization",
+				"name": "Teklios Technologies",
+				"url": "https://www.teklios.com"
+			  }
+			}
+		</script>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+      (function () {
+          var form = document.getElementById('demo-lead-form');
+          if (!form) return;
+
+          var alertBox = document.getElementById('lead-alert');
+          var submitBtn = document.getElementById('lead-submit-btn');
+
+          function showAlert(msg, type) {
+              alertBox.textContent = msg;
+              alertBox.className = 'lead-alert ' + type + ' show';
+          }
+          function hideAlert() {
+              alertBox.className = 'lead-alert';
+              alertBox.textContent = '';
+          }
+
+          form.addEventListener('submit', function (e) {
+              e.preventDefault();
+              hideAlert();
+
+              var name    = document.getElementById('input-name').value.trim();
+              var phone   = document.getElementById('input-phone').value.trim();
+              var projectName = document.getElementById('input-project-name').value.trim();
+              var type    = document.getElementById('input-project-type').value;
+
+              if (name.length < 2) {
+                  showAlert('আপনার পুরো নাম দিন।', 'danger');
+                  return;
+              }
+              var cleanPhone = phone.replace(/[\s\-\(\)]/g, '');
+              if (!/^01[3-9]\d{8}$/.test(cleanPhone)) {
+                  showAlert('সঠিক মোবাইল নাম্বার দিন (যেমন 01XXXXXXXXX)।', 'danger');
+                  return;
+              }
+              if (!type) {
+                  showAlert('প্রজেক্টের ধরন নির্বাচন করুন।', 'danger');
+                  return;
+              }
+
+              var originalBtn = submitBtn.innerHTML;
+              submitBtn.disabled = true;
+              submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> পাঠানো হচ্ছে...';
+
+              var formData = new FormData(form);
+
+              fetch(form.action, {
+                  method: 'POST',
+                  body: formData,
+                  headers: { 'X-Requested-With': 'XMLHttpRequest' }
+              })
+              .then(function (res) { return res.json(); })
+              .then(function (json) {
+                  submitBtn.disabled = false;
+                  submitBtn.innerHTML = originalBtn;
+
+                  if (json.error) {
+                      var msg = typeof json.error === 'string'
+                          ? json.error
+                          : (json.error.warning || Object.values(json.error)[0]);
+                      showAlert(msg, 'danger');
+                  } else if (json.success) {
+                      // Show success + default password
+                      var successMsg = json.success;
+                      if (json.default_password) {
+                          successMsg += ' আপনার ডিফল্ট পাসওয়ার্ড: ' + json.default_password;
+                      }
+                      showAlert(successMsg, 'success');
+                      form.reset();
+                      alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                      // Redirect to login after 3 seconds
+                      if (json.login_url) {
+                          setTimeout(function () {
+                              window.location.href = json.login_url;
+                          }, 3000);
+                      }
+                  }
+              })
+              .catch(function () {
+                  submitBtn.disabled = false;
+                  submitBtn.innerHTML = originalBtn;
+                  showAlert('দুঃখিত, কিছু ভুল হয়েছে। আবার চেষ্টা করুন।', 'danger');
+              });
+          });
+      })();
+    </script>
+</body>
+</html>

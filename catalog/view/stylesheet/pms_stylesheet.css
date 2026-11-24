@@ -334,7 +334,7 @@
 .pms-sidebar {
     background: var(--pms-primary-dark, #0B3C5D);
     border-radius: var(--pms-radius, 0.75rem);
-    overflow: hidden;
+    /*overflow: hidden;*/
     box-shadow: var(--pms-shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
     margin-bottom: 1.5rem;
 }
@@ -1461,7 +1461,7 @@
     .pms-sidebar-desktop .pms-sidebar {
         background: #0B3C5D;
         border-radius: 0.75rem;
-        overflow: hidden;
+        overflow-y: scroll;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         margin-bottom: 1.5rem;
     }
@@ -1621,6 +1621,7 @@
     }
     .pms-sidebar-mobile.open {
         left: 0;
+        overflow-y: scroll;
     }
 
     
@@ -3041,4 +3042,190 @@
     .pms-stats-grid .stat-label {
         font-size: 0.55rem;
     }
+}
+    /* ============================================================
+       Project Statistics — responsive grid
+       ============================================================ */
+    .project-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        background: #fff;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+    .project-stats-grid .stat-box {
+        text-align: center;
+        padding: 15px 10px;
+        border-right: 1px solid #e0e0e0;
+        min-width: 0;
+    }
+    .project-stats-grid .stat-box:last-child {
+        border-right: none;
+    }
+    .project-stats-grid .stat-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0B3C5D;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .project-stats-grid .stat-label {
+        font-size: 0.72rem;
+        color: #6c757d;
+        margin-top: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ============================================================
+       Project Timeline — responsive grid
+       ============================================================ */
+    .project-timeline-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.75rem;
+    }
+    .project-timeline-grid .timeline-item {
+        background: #f8f9fa;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        padding: 10px 12px;
+        min-width: 0;
+    }
+    .project-timeline-grid .timeline-label {
+        font-size: 0.68rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        margin-bottom: 3px;
+    }
+    .project-timeline-grid .timeline-value {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #0B3C5D;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ============================================================
+       Mobile responsive — info-row + other blocks
+       ============================================================ */
+    @media (max-width: 575.98px) {
+        /* Info rows: stack label + value on mobile */
+        .info-row {
+            flex-direction: column;
+            padding: 6px 0;
+        }
+        .info-label,
+        .info-value {
+            width: 100%;
+        }
+        .info-label {
+            font-size: 0.72rem;
+            color: #6c757d;
+            margin-bottom: 2px;
+        }
+        .info-value {
+            font-size: 0.85rem;
+        }
+
+        /* Project Statistics: 2 × 2 */
+        .project-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .project-stats-grid .stat-box {
+            padding: 0.65rem 0.5rem;
+            border-right: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .project-stats-grid .stat-box:nth-child(2n) {
+            border-right: none;
+        }
+        .project-stats-grid .stat-box:nth-last-child(-n + 2) {
+            border-bottom: none;
+        }
+        .project-stats-grid .stat-number {
+            font-size: 1rem;
+        }
+        .project-stats-grid .stat-label {
+            font-size: 0.6rem;
+            margin-top: 1px;
+        }
+
+        /* Project Timeline: 2 × 2 */
+        .project-timeline-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+        .project-timeline-grid .timeline-item {
+            padding: 8px 10px;
+        }
+        .project-timeline-grid .timeline-label {
+            font-size: 0.6rem;
+        }
+        .project-timeline-grid .timeline-value {
+            font-size: 0.78rem;
+        }
+
+        /* Info card header + body tighter */
+        .info-card-header {
+            padding: 10px 14px;
+            font-size: 0.9rem;
+        }
+        .info-card-body {
+            padding: 14px;
+        }
+
+        /* Status badge / buttons tighter */
+        .status-badge {
+            font-size: 0.68rem;
+            padding: 3px 8px;
+        }
+        .btn-status {
+            font-size: 0.68rem;
+            padding: 3px 8px;
+            margin-left: 4px;
+        }
+        h1 { font-size: 1.15rem; }
+    }
+
+    /* Very small (<380px) — timeline 1-column */
+    @media (max-width: 379.98px) {
+        .project-timeline-grid {
+            grid-template-columns: 1fr;
+        }
+        .project-stats-grid .stat-number {
+            font-size: 0.88rem;
+        }
+    }
+.pms-sidebar {
+    background: var(--pms-primary-dark, #0B3C5D);
+    border-radius: var(--pms-radius, 0.75rem);
+    overflow: hidden;                                /* existing */
+    box-shadow: var(--pms-shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
+    margin-bottom: 1.5rem;
+
+    /* NEW — make the sidebar scrollable */
+    max-height: calc(100vh - 75px);                 /* fits inside viewport */
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* WebKit scrollbar (Chrome / Safari / Edge) */
+.pms-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+.pms-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 3px;
+}
+.pms-sidebar::-webkit-scrollbar-track {
+    background: transparent;
 }

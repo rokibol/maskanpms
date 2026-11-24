@@ -18,10 +18,14 @@ class Login extends \Opencart\System\Engine\Controller {
 
 		$this->document->setTitle($this->language->get('heading_title'));
 
+		$data['jquery'] = 'catalog/view/javascript/jquery/jquery-3.7.1.min.js';
+
 		// If already logged in and has matching token then redirect to account page
 		if ($this->customer->isLogged() && isset($this->request->get['customer_token']) && isset($this->session->data['customer_token']) && ($this->request->get['customer_token'] == $this->session->data['customer_token'])) {
 			$this->response->redirect($this->url->link('account/shareholder', 'language=' . $this->config->get('config_language') . '&customer_token=' . $this->session->data['customer_token'], true));
 		}
+
+		$data['logo'] = HTTP_SERVER . 'image/catalog/log_fav.svg';
 
 		$data['breadcrumbs'] = [];
 
@@ -39,6 +43,8 @@ class Login extends \Opencart\System\Engine\Controller {
 			'text' => $this->language->get('text_login'),
 			'href' => $this->url->link('account/login', 'language=' . $this->config->get('config_language'))
 		];
+
+		$data['homepage'] = HTTP_SERVER;
 
 		// Check to see if user is using incorrect token
 		if (isset($this->session->data['customer_token'])) {

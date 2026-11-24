@@ -1,0 +1,10 @@
+# Maskan PMS
+> A complete property management system for real estate developers in Bangladesh.
+## Key Features
+- Real-time expense tracking
+- bKash/Nagad payment integration
+- Monthly bill generation
+- Shareholder ownership tracking
+## Contact
+- Website: https://maskanpms.com
+- Email: hello@maskanpms.com

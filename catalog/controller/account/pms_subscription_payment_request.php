@@ -39,7 +39,9 @@ class PmsSubscriptionPaymentRequest extends \Opencart\System\Engine\Controller {
         $data['amount'] = $amount_data['final_amount'];
         $data['apartment_count'] = $calculation['apartment_count'];
         $data['rate_per_apartment'] = $calculation['rate_per_apartment'];
-        $data['bkash_number'] = '01775141572'; // Your business bKash number
+        $data['bkash_number'] = '01716073239'; // Your business bKash number
+        $data['callcenter_number']     = '01775141572';
+        $data['callcenter_number_raw'] = '01775141572';
 
         $data['action'] = $this->url->link('account/pms_subscription_payment_request.submit', 'language=' . $this->config->get('config_language'));
         $data['back'] = $this->url->link('account/pms_subscription', 'language=' . $this->config->get('config_language'));

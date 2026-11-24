@@ -1,4 +1,14 @@
-user-agent: *
+# ============================================================
+# Maskan PMS — robots.txt
+# https://maskanpms.com/robots.txt
+# Last updated: 2026-11-23
+# ============================================================
+
+# ---------- Default: allow everything ----------
+User-agent: *
+Allow: /
+
+# ---------- Block OpenCart dynamic URLs (avoid duplicate content) ----------
 Disallow: /*?page=$
 Disallow: /*&page=$
 Disallow: /*?sort=
@@ -15,3 +25,60 @@ Disallow: /*?filter_description=
 Disallow: /*&filter_description=
 Disallow: /*?filter_group=
 Disallow: /*&filter_group=
+
+# ---------- Block sensitive paths ----------
+Disallow: /admin/
+Disallow: /system/
+Disallow: /catalog/
+Disallow: /config.php
+Disallow: /phpmyadmin/
+Disallow: /index.php?route=account/
+Disallow: /index.php?route=checkout/
+
+# ---------- Block crawl of "search" and "cart" pages ----------
+Disallow: /index.php?route=product/search
+Disallow: /index.php?route=checkout/cart
+
+# ============================================================
+# AI Search Engines — explicit allow (so they index us)
+# ============================================================
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# ============================================================
+# Sitemap
+# ============================================================
+Sitemap: https://maskanpms.com/sitemap.xml

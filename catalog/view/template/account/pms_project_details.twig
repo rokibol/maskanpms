@@ -181,21 +181,21 @@
                 <div class="info-card-header">
                     <i class="fa-solid fa-chart-simple"></i> Project Statistics
                 </div>
-                <div class="info-card-body">
-                    <div class="row">
-                        <div class="col-md-3 stat-box">
+                <div class="info-card-body p-0">
+                    <div class="project-stats-grid">
+                        <div class="stat-box">
                             <div class="stat-number">{{ stats.total_shareholders }}</div>
                             <div class="stat-label">Shareholders</div>
                         </div>
-                        <div class="col-md-3 stat-box">
+                        <div class="stat-box">
                             <div class="stat-number">{{ stats.total_apartments }}</div>
                             <div class="stat-label">Apartments</div>
                         </div>
-                        <div class="col-md-3 stat-box">
+                        <div class="stat-box">
                             <div class="stat-number">৳ {{ stats.total_expenses|number_format(0) }}</div>
                             <div class="stat-label">Total Expenses</div>
                         </div>
-                        <div class="col-md-3 stat-box">
+                        <div class="stat-box">
                             <div class="stat-number">{{ stats.collection_percentage }}%</div>
                             <div class="stat-label">Collection Rate</div>
                         </div>
@@ -242,22 +242,22 @@
                     <i class="fa-regular fa-calendar"></i> Project Timeline
                 </div>
                 <div class="info-card-body">
-                    <div class="row">
-                        <div class="col-md-3">
-                            <div class="text-muted small">Registration Date</div>
-                            <div><strong>{{ project.registration_date }}</strong></div>
+                    <div class="project-timeline-grid">
+                        <div class="timeline-item">
+                            <div class="timeline-label">Registration Date</div>
+                            <div class="timeline-value">{{ project.registration_date }}</div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="text-muted small">Construction Start</div>
-                            <div><strong>{{ project.construction_start }}</strong></div>
+                        <div class="timeline-item">
+                            <div class="timeline-label">Construction Start</div>
+                            <div class="timeline-value">{{ project.construction_start }}</div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="text-muted small">Construction End</div>
-                            <div><strong>{{ project.construction_end }}</strong></div>
+                        <div class="timeline-item">
+                            <div class="timeline-label">Construction End</div>
+                            <div class="timeline-value">{{ project.construction_end }}</div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="text-muted small">Handover Date</div>
-                            <div><strong>{{ project.handover_date }}</strong></div>
+                        <div class="timeline-item">
+                            <div class="timeline-label">Handover Date</div>
+                            <div class="timeline-value">{{ project.handover_date }}</div>
                         </div>
                     </div>
                 </div>

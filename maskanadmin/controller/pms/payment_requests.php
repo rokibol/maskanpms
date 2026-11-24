@@ -54,22 +54,22 @@ class PaymentRequests extends \Opencart\System\Engine\Controller {
         }
         
         // Tab URLs
-        $data['tab_all'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . '&tab=all');
-        $data['tab_pending'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . '&tab=pending');
-        $data['tab_approved'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . '&tab=approved');
-        $data['tab_rejected'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . '&tab=rejected');
+        $data['tab_all'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . '&tab=all', true);
+        $data['tab_pending'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . '&tab=pending', true);
+        $data['tab_approved'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . '&tab=approved', true);
+        $data['tab_rejected'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . '&tab=rejected', true);
         $data['active_tab'] = $tab;
         
         $data['breadcrumbs'] = [];
         
         $data['breadcrumbs'][] = [
             'text' => $this->language->get('text_home'),
-            'href' => $this->url->link('common/dashboard', 'user_token=' . $this->session->data['user_token'])
+            'href' => $this->url->link('common/dashboard', 'user_token=' . $this->session->data['user_token'], true)
         ];
         
         $data['breadcrumbs'][] = [
             'text' => $this->language->get('heading_title'),
-            'href' => $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . $url)
+            'href' => $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'] . $url, true)
         ];
         
         $this->load->model('pms/subscription_payment_request');
@@ -154,9 +154,9 @@ class PaymentRequests extends \Opencart\System\Engine\Controller {
                 'approved_at'       => $request['approved_at'] ? date('d M Y h:i A', strtotime($request['approved_at'])) : '-',
                 'admin_notes'       => $request['admin_notes'] ?? '-',
                 'action_buttons'    => $action_buttons,
-                'approve'           => $this->url->link('pms/payment_requests.approve', 'user_token=' . $this->session->data['user_token'] . '&request_id=' . $request['request_id'] . $url),
-                'reject'            => $this->url->link('pms/payment_requests.reject', 'user_token=' . $this->session->data['user_token'] . '&request_id=' . $request['request_id'] . $url),
-                'delete'            => $this->url->link('pms/payment_requests.delete', 'user_token=' . $this->session->data['user_token'] . '&request_id=' . $request['request_id'] . $url)
+                'approve'           => $this->url->link('pms/payment_requests.approve', 'user_token=' . $this->session->data['user_token'] . '&request_id=' . $request['request_id'] . $url, true),
+                'reject'            => $this->url->link('pms/payment_requests.reject', 'user_token=' . $this->session->data['user_token'] . '&request_id=' . $request['request_id'] . $url, true),
+                'delete'            => $this->url->link('pms/payment_requests.delete', 'user_token=' . $this->session->data['user_token'] . '&request_id=' . $request['request_id'] . $url, true)
             ];
         }
         
@@ -167,7 +167,7 @@ class PaymentRequests extends \Opencart\System\Engine\Controller {
 			'total' => $request_total,
 			'page'  => $page,
 			'limit' => $this->config->get('config_pagination_admin'),
-			'url'   => $this->url->link('pms/project', 'user_token=' . $this->session->data['user_token'] . $url . '&page={page}')
+			'url'   => $this->url->link('pms/project', 'user_token=' . $this->session->data['user_token'] . $url . '&page={page}', true)
 		]);
 
 		$data['results'] = sprintf($this->language->get('text_pagination'), ($request_total) ? (($page - 1) * $this->config->get('config_pagination_admin')) + 1 : 0, ((($page - 1) * $this->config->get('config_pagination_admin')) > ($request_total - $this->config->get('config_pagination_admin'))) ? $request_total : ((($page - 1) * $this->config->get('config_pagination_admin')) + $this->config->get('config_pagination_admin')), $request_total, ceil($request_total / $this->config->get('config_pagination_admin')));
@@ -182,7 +182,7 @@ class PaymentRequests extends \Opencart\System\Engine\Controller {
         $data['filter_date_to'] = $this->request->get['filter_date_to'] ?? '';
         
         $data['user_token'] = $this->session->data['user_token'];
-        $data['action'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token']);
+        $data['action'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'], true);
         
         $data['header'] = $this->load->controller('common/header');
         $data['column_left'] = $this->load->controller('common/column_left');
@@ -218,7 +218,7 @@ class PaymentRequests extends \Opencart\System\Engine\Controller {
                 $this->model_pms_subscription_payment_request->approveRequest($request_id, $this->user->getId());
                 
                 $json['success'] = 'Payment request approved and subscription activated successfully!';
-                $json['redirect'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token']);
+                $json['redirect'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'], true);
                 
             } catch (\Exception $e) {
                 $json['error'] = $e->getMessage();
@@ -256,7 +256,7 @@ class PaymentRequests extends \Opencart\System\Engine\Controller {
             $this->model_pms_subscription_payment_request->rejectRequest($request_id, $reason);
             
             $json['success'] = 'Payment request rejected.';
-            $json['redirect'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token']);
+            $json['redirect'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'], true);
         }
         
         $this->response->addHeader('Content-Type: application/json');
@@ -279,7 +279,7 @@ class PaymentRequests extends \Opencart\System\Engine\Controller {
             $this->model_pms_subscription_payment_request->deleteRequest($request_id);
             
             $json['success'] = 'Payment request deleted.';
-            $json['redirect'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token']);
+            $json['redirect'] = $this->url->link('pms/payment_requests', 'user_token=' . $this->session->data['user_token'], true);
         }
         
         $this->response->addHeader('Content-Type: application/json');

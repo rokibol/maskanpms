@@ -1,0 +1,153 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="button" id="button-delete" class="btn btn-danger" disabled>
+          <i class="fa-solid fa-trash"></i> Delete Selected
+        </button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-filter"></i> Filter</div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" name="filter_name" value="{{ filter_name }}" class="form-control" placeholder="Filter Name">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="text" name="filter_phone" value="{{ filter_phone }}" class="form-control" placeholder="Filter Phone">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              <select name="filter_status" class="form-select">
+                <option value="">All Status</option>
+                {% for key, value in statuses %}
+                  <option value="{{ key }}" {% if filter_status == key %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="mb-3">
+              <label class="form-label">&nbsp;</label><br>
+              <button type="button" id="button-filter" class="btn btn-primary"><i class="fa-solid fa-search"></i> Filter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <td style="width: 1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                <td class="text-start">Name</td>
+                <td class="text-start">Phone</td>
+                <td class="text-start">Project Name</td>
+                <td class="text-start">Project Type</td>
+                <td class="text-start">Status</td>
+                <td class="text-start">Date Added</td>
+                <td class="text-end">Action</td>
+              </tr>
+            </thead>
+            <tbody>
+              {% if leads %}
+                {% for lead in leads %}
+                  <tr>
+                    <td class="text-center"><input type="checkbox" name="selected[]" value="{{ lead.lead_id }}" /></td>
+                    <td class="text-start">{{ lead.name }}</td>
+                    <td class="text-start">{{ lead.phone }}</td>
+                    <td class="text-start">{{ lead.project_name }}</td>
+                    <td class="text-start">{{ lead.project_type|capitalize }}</td>
+                    <td class="text-start">
+                      <select class="form-select form-select-sm lead-status" data-lead-id="{{ lead.lead_id }}">
+                        <option value="new" {% if lead.status == 'new' %}selected{% endif %}>New</option>
+                        <option value="contacted" {% if lead.status == 'contacted' %}selected{% endif %}>Contacted</option>
+                        <option value="converted" {% if lead.status == 'converted' %}selected{% endif %}>Converted</option>
+                        <option value="rejected" {% if lead.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                      </select>
+                    </td>
+                    <td class="text-start">{{ lead.date_added }}</td>
+                    <td class="text-end"><a href="{{ lead.view }}" class="btn btn-info btn-sm"><i class="fa-solid fa-eye"></i> View</a></td>
+                  </tr>
+                {% endfor %}
+              {% else %}
+                <tr><td class="text-center" colspan="8">No leads found</td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 text-start">{{ pagination }}</div>
+          <div class="col-sm-6 text-end">{{ results }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+$('#button-filter').on('click', function() {
+    var url = 'index.php?route=customer/lead&user_token={{ user_token }}';
+    var filter_name = $('input[name=\'filter_name\']').val();
+    if (filter_name) url += '&filter_name=' + encodeURIComponent(filter_name);
+    var filter_phone = $('input[name=\'filter_phone\']').val();
+    if (filter_phone) url += '&filter_phone=' + encodeURIComponent(filter_phone);
+    var filter_status = $('select[name=\'filter_status\']').val();
+    if (filter_status) url += '&filter_status=' + filter_status;
+    location = url;
+});
+
+$('.lead-status').on('change', function() {
+    var lead_id = $(this).data('lead-id');
+    var status = $(this).val();
+    $.ajax({
+        url: 'index.php?route=customer/lead.updateStatus&user_token={{ user_token }}',
+        type: 'post',
+        data: { lead_id: lead_id, status: status },
+        dataType: 'json',
+        success: function(json) {
+            if (json.error) alert(json.error);
+        }
+    });
+});
+
+$('#button-delete').on('click', function() {
+    if (confirm('Are you sure?')) {
+        var selected = $('input[name^=\'selected\']:checked').serialize();
+        $.ajax({
+            url: 'index.php?route=customer/lead.delete&user_token={{ user_token }}',
+            type: 'post',
+            data: selected,
+            dataType: 'json',
+            success: function(json) {
+                if (json.error) alert(json.error);
+                if (json.success) location.reload();
+            }
+        });
+    }
+});
+
+$('input[name^=\'selected\']').on('change', function() {
+    $('#button-delete').prop('disabled', $('input[name^=\'selected\']:checked').length == 0);
+});
+</script>
+{{ footer }}

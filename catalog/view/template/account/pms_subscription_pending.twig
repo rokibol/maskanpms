@@ -6,7 +6,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 40px 20px;
+        padding: 40px 20px 80px 20px;   /* 40 top, 20 sides, 80 bottom gap before footer */
     }
     .pending-card {
         max-width: 600px;
@@ -178,12 +178,42 @@
         0% { transform: rotate(0deg); }
         100% { transform: rotate(360deg); }
     }
+    
     @media (max-width: 576px) {
-        .pending-body {
-            padding: 20px;
+        .pending-container {
+            padding: 30px 12px 100px 12px;   /* extra bottom gap on mobile */
+            min-height: 60vh;
+        }
+        .pending-card {
+            border-radius: 14px;
+        }
+        .pending-header {
+            padding: 30px 20px;
         }
         .pending-header h2 {
-            font-size: 22px;
+            font-size: 20px;
+        }
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+        .icon-wrapper i {
+            font-size: 38px;
+        }
+        .pending-body {
+            padding: 20px 18px;
+        }
+        .message-box {
+            padding: 15px;
+            font-size: 0.85rem;
+        }
+        .pending-info {
+            padding: 15px;
+        }
+        .pending-info .row {
+            font-size: 0.85rem;
+            padding: 6px 0;
         }
         .btn-refresh, .btn-logout {
             display: block;
@@ -193,6 +223,14 @@
         }
         .btn-logout {
             margin-left: 0;
+        }
+        .spinner-container .spinner {
+            width: 34px;
+            height: 34px;
+            border-width: 3px;
+        }
+        .help-section {
+            font-size: 0.75rem;
         }
     }
 </style>

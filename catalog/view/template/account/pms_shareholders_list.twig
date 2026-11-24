@@ -63,6 +63,62 @@
         right: 0 !important;
         left: auto !important;
     }
+    /* ============================================================
+    Shareholder List — Info Note
+    ============================================================ */
+    .shareholder-info-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: linear-gradient(135deg, rgba(11, 60, 93, 0.04) 0%, rgba(31, 138, 77, 0.06) 100%);
+        border: 1px solid rgba(31, 138, 77, 0.25);
+        border-left: 4px solid #1F8A4D;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 18px;
+        font-size: 0.9rem;
+        color: #374151;
+        line-height: 1.55;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .shareholder-info-note .note-icon {
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #1F8A4D;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        box-shadow: 0 2px 6px rgba(31, 138, 77, 0.3);
+    }
+
+    .shareholder-info-note .note-text {
+        padding-top: 3px;
+    }
+
+    .shareholder-info-note .note-text strong {
+        color: #0B3C5D;
+        font-weight: 700;
+    }
+
+    /* Mobile */
+    @media (max-width: 575.98px) {
+        .shareholder-info-note {
+            padding: 12px 14px;
+            gap: 10px;
+            font-size: 0.82rem;
+            border-radius: 8px;
+        }
+        .shareholder-info-note .note-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 0.85rem;
+        }
+    }
 </style>
 
 <div class="container-fluid">
@@ -137,6 +193,16 @@
                     <option value="delete">{{ text_delete }}</option>
                 </select>
                 <button type="button" id="button-bulk-action" class="btn btn-secondary">Apply</button>
+            </div>
+            <!-- ==================== INFORMATION NOTE ==================== -->
+            <div class="shareholder-info-note" id="shareholder-info-note">
+                <div class="note-icon">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </div>
+                <div class="note-text">
+                    শেয়ারহোল্ডারদেরকে এই সিস্টেমে এন্ট্রি করানোর জন্য
+                    <strong>"Share"</strong> বাটনে ক্লিক করে তাদেরকে প্রজেক্টের লিংক শেয়ার করে দিন।
+                </div>
             </div>
 
             <!-- Shareholder Table -->
@@ -290,6 +356,9 @@ $(document).ready(function() {
                 if (json.total > 0) {
                     $('#shareholders-pagination-row').show();
                 }
+
+                // Hide the info note once data is loaded
+                $('#shareholder-info-note').slideUp(200);
 
                 // Reset bulk-action state
                 $('#select-all, #select-all-header').prop('checked', false);
