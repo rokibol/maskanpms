@@ -32,73 +32,93 @@ class PmsFaq extends \Opencart\System\Engine\Controller {
         $this->response->setOutput($this->load->view('information/pms_faq', $data));
     }
 
-    private function getFaqs(): array {
+        private function getFaqs(): array {
         return [
-            'general' => [
-                'title' => 'General Questions',
+            [
+                'title' => 'সাধারণ জিজ্ঞাসা',
+                'icon'  => 'fa-circle-question', // নতুন আইকন কী
                 'items' => [
                     [
-                        'question' => 'What is Maskan PMS?',
-                        'answer' => 'Maskan PMS is a comprehensive Property Management System designed to help building project managers, accountants, and shareholders manage expenses, payments, bills, and all property-related activities efficiently.'
+                        'question' => 'Maskan PMS কী?',
+                        'answer'   => 'Maskan PMS হলো বাংলাদেশের রিয়েল এস্টেট ডেভেলপার ও প্রপার্টি ম্যানেজারদের জন্য একটি সম্পূর্ণ প্রপার্টি ম্যানেজমেন্ট সিস্টেম। এটি জমি কেনা থেকে শুরু করে অ্যাপার্টমেন্ট মেইনটেনেন্স পর্যন্ত সবকিছু এক প্ল্যাটফর্মে ম্যানেজ করতে সাহায্য করে।'
                     ],
                     [
-                        'question' => 'Who can use Maskan PMS?',
-                        'answer' => 'Maskan PMS is designed for building project managers, accountants, shareholders, and property developers. It supports multiple user roles with different access levels.'
+                        'question' => 'আমি কীভাবে শুরু করব?',
+                        'answer'   => 'আপনি ৩০ দিনের ফ্রি ট্রায়াল দিয়ে শুরু করতে পারেন। রেজিস্ট্রেশন করার পর আপনার প্রজেক্টের তথ্য যোগ করুন এবং শেয়ারহোল্ডারদের আমন্ত্রণ জানান।'
                     ],
                     [
-                        'question' => 'Is there a free trial?',
-                        'answer' => 'Yes! We offer a 30-day free trial with full access to all features. No credit card required to start.'
+                        'question' => 'Maskan PMS মোবাইলে কাজ করে?',
+                        'answer'   => 'হ্যাঁ, Maskan PMS সম্পূর্ণ রেসপন্সিভ। যেকোনো আধুনিক মোবাইল ব্রাউজার থেকে আপনি এটি সহজেই ব্যবহার করতে পারবেন।'
+                    ],
+                    [
+                        'question' => 'আমার কি সফটওয়্যার ইনস্টল করতে হবে?',
+                        'answer'   => 'না, Maskan PMS একটি ক্লাউড-বেসড সলিউশন। ইন্টারনেট কানেকশন থাকলেই আপনি যেকোনো ডিভাইস থেকে এটি অ্যাক্সেস করতে পারবেন।'
                     ]
                 ]
             ],
-            'subscription' => [
-                'title' => 'Subscription & Pricing',
+            [
+                'title' => 'সাবস্ক্রিপশন ও মূল্য',
+                'icon'  => 'fa-credit-card',
                 'items' => [
                     [
-                        'question' => 'How much does Maskan PMS cost?',
-                        'answer' => 'We offer flexible plans starting at 1,000 BDT per month. You can choose monthly or yearly billing. Yearly plans offer significant savings.'
+                        'question' => 'সাবস্ক্রিপশন প্ল্যানগুলো কী কী?',
+                        'answer'   => 'আমরা মাসিক এবং বার্ষিক প্ল্যান অফার করি। আপনার সুবিধা অনুযায়ী যেকোনো প্ল্যান বেছে নিতে পারেন।'
                     ],
                     [
-                        'question' => 'Can I cancel my subscription anytime?',
-                        'answer' => 'Yes, you can cancel your subscription at any time. Your access will continue until the end of your current billing period.'
+                        'question' => 'ফ্রি ট্রায়ালে কী কী বৈশিষ্ট্য পাব?',
+                        'answer'   => 'ফ্রি ট্রায়ালে আপনি Maskan PMS-এর সমস্ত প্রিমিয়াম ফিচার অ্যাক্সেস করতে পারবেন। কোনো ফিচারই বাদ যাবে না।'
                     ],
                     [
-                        'question' => 'What payment methods do you accept?',
-                        'answer' => 'We accept bKash, Nagad, Rocket, and bank transfers. All payments are processed securely.'
+                        'question' => 'আমি কীভাবে পেমেন্ট করতে পারি?',
+                        'answer'   => 'আমরা bKash, Nagad, Rocket এবং ব্যাংক ট্রান্সফারের মাধ্যমে পেমেন্ট গ্রহণ করি।'
+                    ],
+                    [
+                        'question' => 'আমি কি যেকোনো সময় সাবস্ক্রিপশন বাতিল করতে পারব?',
+                        'answer'   => 'হ্যাঁ, আপনি যেকোনো সময় আপনার সাবস্ক্রিপশন বাতিল করতে পারবেন। তবে বাতিল করার পর বর্তমান বিলিং সাইকেল শেষ না হওয়া পর্যন্ত সেবা চালু থাকবে।'
                     ]
                 ]
             ],
-            'features' => [
-                'title' => 'Features & Usage',
+            [
+                'title' => 'ফিচার ও ব্যবহার',
+                'icon'  => 'fa-star',
                 'items' => [
                     [
-                        'question' => 'How do I add a new shareholder?',
-                        'answer' => 'As a Manager, go to the Shareholders section, click "Add Shareholder", and fill in the required information. The shareholder will receive their login credentials.'
+                        'question' => 'আমি কি একাধিক প্রজেক্ট ম্যানেজ করতে পারব?',
+                        'answer'   => 'হ্যাঁ, আপনার অ্যাকাউন্টের অধীনে আপনি একাধিক বিল্ডিং প্রজেক্ট তৈরি ও পরিচালনা করতে পারবেন।'
                     ],
                     [
-                        'question' => 'How are expenses allocated?',
-                        'answer' => 'Expenses are automatically allocated to all shareholders based on their ownership percentage. You can also manually allocate payments to specific shareholders.'
+                        'question' => 'শেয়ারহোল্ডাররা কি নিজেরাই পেমেন্ট করতে পারবে?',
+                        'answer'   => 'হ্যাঁ, শেয়ারহোল্ডারদের জন্য আলাদা ড্যাশবোর্ড রয়েছে যেখান থেকে তারা বিল দেখতে, পেমেন্ট করতে এবং তাদের হিস্ট্রি চেক করতে পারবে।'
                     ],
                     [
-                        'question' => 'Can I generate monthly bills for utilities?',
-                        'answer' => 'Yes! Our billing system allows you to generate monthly bills for electricity, water, security, lift, and other services. Bills are distributed equally among all apartments.'
+                        'question' => 'আমি কি বিল জেনারেট করতে পারব?',
+                        'answer'   => 'হ্যাঁ, সিস্টেমটি মাসিক বিল (মেইনটেনেন্স, বিদ্যুৎ, পানি ইত্যাদি) স্বয়ংক্রিয়ভাবে বা ম্যানুয়ালি জেনারেট করার সুবিধা দেয়।'
+                    ],
+                    [
+                        'question' => 'আমি কি রিপোর্ট ডাউনলোড করতে পারব?',
+                        'answer'   => 'হ্যাঁ, আপনি আর্থিক রিপোর্ট, শেয়ারহোল্ডার লেজার, খরচের সারাংশ এবং কালেকশন রিপোর্ট এক্সপোর্ট বা ডাউনলোড করতে পারবেন।'
                     ]
                 ]
             ],
-            'security' => [
-                'title' => 'Security & Data',
+            [
+                'title' => 'নিরাপত্তা ও গোপনীয়তা',
+                'icon'  => 'fa-shield',
                 'items' => [
                     [
-                        'question' => 'Is my data secure?',
-                        'answer' => 'Absolutely. We use SSL encryption for all data transmission, secure servers with daily backups, and role-based access control to protect your data.'
+                        'question' => 'আমার ডেটা কি নিরাপদ?',
+                        'answer'   => 'আমরা SSL এনক্রিপশন এবং নিরাপদ সার্ভার ব্যবহার করি। আপনার ডেটা সম্পূর্ণ সুরক্ষিত থাকে এবং তৃতীয় পক্ষের সাথে শেয়ার করা হয় না।'
                     ],
                     [
-                        'question' => 'Who can see my data?',
-                        'answer' => 'Data visibility is role-based. Managers see all project data, Accountants see financial data, and Shareholders see only their own information.'
+                        'question' => 'কে আমার ডেটা অ্যাক্সেস করতে পারবে?',
+                        'answer'   => 'শুধুমাত্র আপনি এবং আপনার অনুমোদিত টিম মেম্বাররা ডেটা অ্যাক্সেস করতে পারবেন। রোল-বেসড অ্যাক্সেস কন্ট্রোলের মাধ্যমে এটি নিশ্চিত করা হয়।'
                     ],
                     [
-                        'question' => 'Can I export my data?',
-                        'answer' => 'Yes, you can export reports and data in various formats including PDF, Excel, and CSV for your records or external audits.'
+                        'question' => 'আমি কি আমার ডেটা এক্সপোর্ট করতে পারব?',
+                        'answer'   => 'হ্যাঁ, আপনি যেকোনো সময় আপনার হিসাবের রিপোর্ট এবং ডেটা এক্সপোর্ট করতে পারবেন।'
+                    ],
+                    [
+                        'question' => 'সিস্টেমে কোনো ব্যাকআপ আছে?',
+                        'answer'   => 'হ্যাঁ, আমরা নিয়মিত ডেটা ব্যাকআপ রাখি। কোনো অনাকাঙ্ক্ষিত ঘটনা ঘটলে দ্রুত ডেটা পুনরুদ্ধার করা সম্ভব।'
                     ]
                 ]
             ]

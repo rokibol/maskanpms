@@ -40,90 +40,90 @@ class PmsFeatures extends \Opencart\System\Engine\Controller {
         return [
             'project_management' => [
                 'icon' => 'fa-building',
-                'title' => 'Project Management',
-                'description' => 'Create and manage multiple building projects with ease. Track all project details, status, and progress in one centralized dashboard.',
+                'title' => 'প্রজেক্ট ম্যানেজমেন্ট',
+                'description' => 'সহজেই একাধিক বিল্ডিং প্রজেক্ট তৈরি ও পরিচালনা করুন। একটি কেন্দ্রীয় ড্যাশবোর্ডে প্রজেক্টের সব বিবরণ, স্ট্যাটাস এবং অগ্রগতি ট্র্যাক করুন।',
                 'features' => [
-                    'Multi-project support',
-                    'Project status tracking',
-                    'Completion percentage',
-                    'Project timeline management'
+                    'মাল্টি-প্রজেক্ট সাপোর্ট',
+                    'প্রজেক্ট স্ট্যাটাস ট্র্যাকিং',
+                    'কাজের অগ্রগতির শতাংশ',
+                    'প্রজেক্ট টাইমলাইন ম্যানেজমেন্ট'
                 ]
             ],
             'shareholder_management' => [
                 'icon' => 'fa-users',
-                'title' => 'Shareholder Management',
-                'description' => 'Efficiently manage all shareholders with ownership tracking, share transfers, and complete financial history.',
+                'title' => 'শেয়ারহোল্ডার ম্যানেজমেন্ট',
+                'description' => 'মালিকানা ট্র্যাকিং, শেয়ার ট্রান্সফার এবং সম্পূর্ণ আর্থিক ইতিহাসসহ সমস্ত শেয়ারহোল্ডারকে দক্ষতার সাথে পরিচালনা করুন।',
                 'features' => [
-                    'Shareholder registration',
-                    'Ownership percentage tracking',
-                    'Share transfer history',
-                    'Credit balance management'
+                    'শেয়ারহোল্ডার রেজিস্ট্রেশন',
+                    'মালিকানার শতাংশ ট্র্যাকিং',
+                    'শেয়ার ট্রান্সফার ইতিহাস',
+                    'ক্রেডিট ব্যালেন্স ম্যানেজমেন্ট'
                 ]
             ],
             'expense_tracking' => [
                 'icon' => 'fa-receipt',
-                'title' => 'Expense Tracking',
-                'description' => 'Record and track all project expenses with invoice management, category organization, and document attachments.',
+                'title' => 'খরচ ট্র্যাকিং',
+                'description' => 'ইনভয়েস ম্যানেজমেন্ট, ক্যাটাগরি সংগঠন এবং ডকুমেন্ট সংযুক্তি সহ সমস্ত প্রজেক্ট খরচ রেকর্ড ও ট্র্যাক করুন।',
                 'features' => [
-                    'Invoice management',
-                    'Category-based expenses',
-                    'Document upload',
-                    'Supplier management'
+                    'ইনভয়েস ম্যানেজমেন্ট',
+                    'ক্যাটাগরি-ভিত্তিক খরচ',
+                    'ডকুমেন্ট আপলোড',
+                    'সাপ্লায়ার ম্যানেজমেন্ট'
                 ]
             ],
             'payment_management' => [
                 'icon' => 'fa-credit-card',
-                'title' => 'Payment Management',
-                'description' => 'Streamline payment collection and allocation with automated calculations and real-time tracking.',
+                'title' => 'পেমেন্ট ম্যানেজমেন্ট',
+                'description' => 'স্বয়ংক্রিয় হিসাব এবং রিয়েল-টাইম ট্র্যাকিংয়ের মাধ্যমে পেমেন্ট কালেকশন এবং বরাদ্দকে সহজ করুন।',
                 'features' => [
-                    'Payment allocation',
-                    'Bulk payment processing',
-                    'Payment history',
-                    'Credit balance tracking'
+                    'পেমেন্ট অ্যালোকেশন',
+                    'বাল্ক পেমেন্ট প্রসেসিং',
+                    'পেমেন্ট ইতিহাস',
+                    'ক্রেডিট ব্যালেন্স ট্র্যাকিং'
                 ]
             ],
             'billing_system' => [
                 'icon' => 'fa-file-invoice',
-                'title' => 'Billing System',
-                'description' => 'Generate monthly bills for utilities, maintenance, and services with automatic distribution to shareholders.',
+                'title' => 'বিলিং সিস্টেম',
+                'description' => 'ইউটিলিটি, মেইনটেনেন্স এবং পরিষেবার জন্য মাসিক বিল তৈরি করুন এবং শেয়ারহোল্ডারদের মধ্যে স্বয়ংক্রিয়ভাবে বিতরণ করুন।',
                 'features' => [
-                    'Monthly bill generation',
-                    'Utility bill management',
-                    'Equal distribution',
-                    'Payment status tracking'
+                    'মাসিক বিল জেনারেশন',
+                    'ইউটিলিটি বিল ম্যানেজমেন্ট',
+                    'সমান বিতরণ',
+                    'পেমেন্ট স্ট্যাটাস ট্র্যাকিং'
                 ]
             ],
             'apartment_management' => [
                 'icon' => 'fa-building',
-                'title' => 'Apartment Management',
-                'description' => 'Manage all apartments with detailed information including area, rooms, maintenance fees, and ownership assignment.',
+                'title' => 'অ্যাপার্টমেন্ট ম্যানেজমেন্ট',
+                'description' => 'এলাকা, রুম, মেইনটেনেন্স ফি এবং মালিকানা বরাদ্দসহ বিস্তারিত তথ্য দিয়ে সমস্ত অ্যাপার্টমেন্ট পরিচালনা করুন।',
                 'features' => [
-                    'Apartment registration',
-                    'Unit details management',
-                    'Maintenance fee setup',
-                    'Ownership assignment'
+                    'অ্যাপার্টমেন্ট রেজিস্ট্রেশন',
+                    'ইউনিটের বিস্তারিত ম্যানেজমেন্ট',
+                    'মেইনটেনেন্স ফি সেটআপ',
+                    'মালিকানা বরাদ্দ'
                 ]
             ],
             'reporting' => [
                 'icon' => 'fa-chart-line',
-                'title' => 'Reports & Analytics',
-                'description' => 'Access comprehensive reports and analytics to make informed decisions about your property investments.',
+                'title' => 'রিপোর্ট এবং অ্যানালিটিক্স',
+                'description' => 'আপনার সম্পত্তি বিনিয়োগ সম্পর্কে অবগত সিদ্ধান্ত নিতে বিস্তারিত রিপোর্ট এবং অ্যানালিটিক্সে অ্যাক্সেস করুন।',
                 'features' => [
-                    'Financial reports',
-                    'Shareholder ledgers',
-                    'Expense summaries',
-                    'Collection reports'
+                    'আর্থিক রিপোর্ট',
+                    'শেয়ারহোল্ডার লেজার',
+                    'খরচের সারাংশ',
+                    'কালেকশন রিপোর্ট'
                 ]
             ],
             'subscription_management' => [
                 'icon' => 'fa-chart-simple',
-                'title' => 'Subscription Management',
-                'description' => 'Flexible subscription plans with monthly and yearly options. Start with a free trial to explore all features.',
+                'title' => 'সাবস্ক্রিপশন ম্যানেজমেন্ট',
+                'description' => 'মাসিক এবং বার্ষিক বিকল্পগুলির সাথে নমনীয় সাবস্ক্রিপশন প্ল্যান। সমস্ত বৈশিষ্ট্য অন্বেষণ করতে বিনামূল্যে ট্রায়াল দিয়ে শুরু করুন।',
                 'features' => [
-                    'Free trial period',
-                    'Monthly & yearly plans',
-                    'Flexible duration',
-                    'Easy renewal'
+                    'বিনামূল্যে ট্রায়াল সময়কাল',
+                    'মাসিক এবং বার্ষিক প্ল্যান',
+                    'নমনীয় সময়কাল',
+                    'সহজ নবায়ন'
                 ]
             ]
         ];

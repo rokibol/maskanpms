@@ -104,6 +104,7 @@
         background: linear-gradient(135deg, #0B3C5D 0%, #1F8A4D 100%);
         border-radius: 12px;
         color: white;
+        margin-bottom: 50px;
     }
     .cta-section h2 {
         font-size: 28px;
@@ -155,9 +156,6 @@
     <div class="feature-grid">
         {% for key, feature in features %}
             <div class="feature-card">
-                {% if key == 'subscription_management' %}
-                    <span class="badge-new">NEW</span>
-                {% endif %}
                 <div class="icon-box">
                     <i class="fas fa-regular {{ feature.icon }}"></i>
                 </div>
@@ -173,10 +171,10 @@
     </div>
 
     <div class="cta-section">
-        <h2 class="text-white">{{ text_ready_to_start }}</h2>
-        <p>{{ text_cta_description }}</p>
+        <h2 class="text-white">শুরু করতে প্রস্তুত?</h2>
+        <p>আজই আপনার প্রপার্টি ম্যানেজমেন্টকে সহজ করুন। কোনো ক্রেডিট কার্ড প্রয়োজন নেই।</p>
         <a href="{{ register }}" class="btn-cta">
-            <i class="fas fa-regular fa-user-plus"></i> {{ text_start_free_trial }}
+            <i class="fas fa-regular fa-user-plus"></i> বিনামূল্যে ট্রায়াল শুরু করুন
         </a>
     </div>
 </div>

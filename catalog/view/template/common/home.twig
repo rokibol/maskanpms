@@ -873,26 +873,34 @@
 				margin-top: 4px;
 			}
 		}
-    /* Lead form alert box */
-    .lead-alert {
-        display: none;
-        padding: 12px 14px;
-        border-radius: 10px;
-        font-size: 0.85rem;
-        margin-bottom: 16px;
-        line-height: 1.45;
-    }
-    .lead-alert.show { display: block; }
-    .lead-alert.danger {
-        background: #fef2f2;
-        color: #b91c1c;
-        border: 1px solid #fecaca;
-    }
-    .lead-alert.success {
-        background: #f0fdf4;
-        color: #15803d;
-        border: 1px solid #bbf7d0;
-    }
+        /* Lead form alert box */
+        .lead-alert {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            line-height: 1.45;
+        }
+        .lead-alert.show { display: block; }
+        .lead-alert.danger {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+        .lead-alert.success {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+        .fa-x-twitter {
+            font-family: sans-serif;
+        }
+        .fa-x-twitter::before {
+            content: "𝕏" !important;
+            font-size: 1.2em !important;
+        }
+
     </style>
 </head>
 <body>
@@ -1117,7 +1125,7 @@
                                 <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                             </a>
                             <a href="https://twitter.com/maskanpms" target="_blank" rel="noopener nofollow" aria-label="Twitter / X">
-                                <i class="fab fa-x-twitter" aria-hidden="true"></i>
+                                <i class="fa-brands fab fa-x-twitter" aria-hidden="true"></i>
                             </a>
                             <a href="https://www.youtube.com/@maskanpms" target="_blank" rel="noopener nofollow" aria-label="YouTube">
                                 <i class="fab fa-youtube" aria-hidden="true"></i>

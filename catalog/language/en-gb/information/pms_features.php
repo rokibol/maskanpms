@@ -1,10 +1,10 @@
 <?php
 // Heading
-$_['heading_title']              = 'Features';
-$_['meta_description']           = 'Explore all features of Maskan PMS - Property Management System. Project management, shareholder tracking, expense management, and more.';
+$_['heading_title']              = 'ফিচারসমূহ';
+$_['meta_description']           = 'Maskan PMS-এর সমস্ত ফিচার অন্বেষণ করুন - প্রপার্টি ম্যানেজমেন্ট সিস্টেম। প্রজেক্ট ম্যানেজমেন্ট, শেয়ারহোল্ডার ট্র্যাকিং, খরচ ম্যানেজমেন্ট এবং আরও অনেক কিছু।';
 
 // Text
-$_['text_features_description']  = 'Everything you need to manage your building project efficiently in one powerful platform.';
-$_['text_ready_to_start']        = 'Ready to Get Started?';
-$_['text_cta_description']       = 'Join hundreds of property managers using Maskan PMS to streamline their operations.';
-$_['text_start_free_trial']      = 'Start Your Free Trial';
+$_['text_features_description']  = 'আপনার বিল্ডিং প্রজেক্ট দক্ষতার সাথে পরিচালনা করার জন্য প্রয়োজনীয় সবকিছু একটি শক্তিশালী প্ল্যাটফর্মে।';
+$_['text_ready_to_start']        = 'শুরু করতে প্রস্তুত?';
+$_['text_cta_description']       = 'আপনার কাজকে সহজ করতে Maskan PMS ব্যবহার করা শত শত প্রপার্টি ম্যানেজারের সাথে যোগ দিন।';
+$_['text_start_free_trial']      = 'বিনামূল্যে ট্রায়াল শুরু করুন';
