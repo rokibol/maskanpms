@@ -172,7 +172,6 @@
                 alt="Maskan PMS"
                 class="logo-img">
             MASKAN <span>PMS</span>
-            <small>v1.0</small>
         </a>
 
         <!-- Hamburger Menu -->
@@ -182,16 +181,16 @@
 
         <!-- Navigation Links -->
         <ul class="nav-links" id="navLinks">
-            <li><a href="{{ home }}" class="{{ active_home|default('') }}"><i class="fas fa-regular fa-house"></i> Home</a></li>
-            <li><a href="{{ features }}" class="{{ active_features|default('') }}"><i class="fas fa-regular fa-star"></i> Features</a></li>
-            <li><a href="{{ faq }}" class="{{ active_faq|default('') }}"><i class="fas fa-regular fa-question-circle"></i> FAQ</a></li>
-            <li><a href="{{ contact }}" class="{{ active_contact|default('') }}"><i class="fas fa-regular fa-envelope"></i> Contact</a></li>
+            <li><a href="{{ home }}" class="{{ active_home|default('') }}"><i class="fas fa-home" aria-hidden="true"></i> হোম</a></li>
+            <li><a href="{{ features }}" class="{{ active_features|default('') }}"><i class="fas fa-star" aria-hidden="true"></i> ফিচারসমূহ</a></li>
+            <li><a href="{{ faq }}" class="{{ active_faq|default('') }}"><i class="fas fa-question-circle" aria-hidden="true"></i> সাধারণ প্রশ্ন</a></li>
+            <li><a href="{{ contact }}" class="{{ active_contact|default('') }}"><i class="fas fa-envelope" aria-hidden="true"></i> যোগাযোগ</a></li>
         </ul>
 
         <!-- Auth Buttons -->
         <div class="auth-buttons" id="authButtons">
-            <a href="{{ login }}" class="btn-login"><i class="fas fa-regular fa-right-to-bracket"></i> Sign In</a>
-            <a href="{{ register }}" class="btn-register"><i class="fas fa-regular fa-user-plus"></i> Register</a>
+            <a href="{{ login }}" class="btn-login"><i class="fas fa-right-to-bracket" aria-hidden="true"></i> লগইন</a>
+            <a href="{{ register }}" class="btn-register"><i class="fas fa-play-circle" aria-hidden="true"></i> Get Demo</a>
         </div>
     </div>
 </nav>
